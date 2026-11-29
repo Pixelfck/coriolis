@@ -425,7 +425,7 @@ function getCoreModules(ship, lines, shipData) {
     const moduleName = getModuleName(coreModuleLines[i]);
 
 
-
+    // TODO: handle Blueprint(s) and Experimental Effect
     // const [blueprintNames, experimentalEffect] = getEngineeringNames(coreModuleLines[i]);
     // console.log({
     //   line: coreModuleLines[i],
@@ -462,7 +462,10 @@ function getWeaponModules(lines) {
     const moduleName= getModuleName(weaponModuleLines[i]);
     slotsCount[slotSize]++;
 
-    weaponModules.push(getWeaponModuleObject(slot, slotsCount[slotSize], moduleName));
+    const weaponModule = getWeaponModuleObject(slot, slotsCount[slotSize], moduleName);
+    if (weaponModule !== null) {
+      weaponModules.push(weapoModule);
+    }
   }
 
   return weaponModules;
@@ -483,7 +486,10 @@ function getWeaponModules(lines) {
     const moduleName= getModuleName(utilityModuleLines[i]);
     slotCount++;
 
-    utilityModules.push(getUtilityModuleObject(slot, slotCount, moduleName));
+    const utilityModule = getUtilityModuleObject(slot, slotCount, moduleName);
+    if (utilityModule !== null) {
+      utilityModules.push(utilityModule);
+    }
   }
 
   return utilityModules;
@@ -505,7 +511,10 @@ function getOptionalModules(lines) {
     const moduleName= getModuleName(optionalModuleLines[i]);
     slotCount++;
 
-    optionalModules.push(getOptionalModuleObject(slot, slotSize, slotCount, moduleName));
+    const optionalModule = getOptionalModuleObject(slot, slotSize, slotCount, moduleName)
+    if (optionalModule !== null) {
+      optionalModules.push(optionalModule);
+    }
   }
 
   return optionalModules;
